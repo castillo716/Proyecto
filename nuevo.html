@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Celular: El Rescate de la Energía</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            background-color: #2e8b57;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .section-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .etapa {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-left: 5px solid #2e8b57;
+            border-radius: 5px;
+        }
+        .etapa-img {
+            /* container for image */
+            margin-right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .etapa-img img {
+            display: block;
+            max-width: 120px;
+            height: auto;
+            cursor: pointer;
+        }
+        .etapa-texto h3 {
+            margin-top: 0;
+            color: #2e8b57;
+        }
+        button {
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #e07b00;
+        }
+        #juego-container {
+            display: none;
+            text-align: center;
+        }
+        .opcion {
+            display: block;
+            background-color: #4682b4;
+            color: white;
+            padding: 15px;
+            margin: 10px auto;
+            width: 80%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        .opcion:hover {
+            background-color: #315f86;
+        }
+        #resultado {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        #etapa-titulo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e8b57;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🔬 Aventura Celular: Respiración Celular</h1>
+        <p>Aprende cómo las células obtienen energía y pon a prueba tus conocimientos.</p>
+    </header>
+
+    <div id="estudio-container" class="section-container">
+        <h2>📚 Material de Estudio (Fases de la Respiración)</h2>
+        
+        <div class="etapa">
+            <div class="etapa-img"><img src="glucolosis.gif" alt="Glucólisis" /></div>
+            <div class="etapa-texto">
+                <h3>1. La Glucólisis</h3>
+                <p><strong>Ubicación:</strong> Citoplasma de la célula.<br>
+                <strong>¿Qué ocurre?:</strong> Una molécula de glucosa (azúcar de 6 carbonos) se rompe por la mitad para formar dos moléculas de piruvato (3 carbonos cada una). Este proceso no requiere oxígeno (es anaeróbico).<br>
+                <strong>Resultado:</strong> Produce 2 moléculas de ATP (energía) netas y 2 NADH (transportadores de electrones).</p>
+            </div>
+        </div>
+
+        <div class="etapa">
+            <div class="etapa-img"><img src="oxidacion.webp" alt="Oxidación del Piruvato" /></div>
+            <div class="etapa-texto">
+                <h3>2. La Oxidación del Piruvato</h3>
+                <p><strong>Ubicación:</strong> Matriz mitocondrial (al entrar a la mitocondria).<br>
+                <strong>¿Qué ocurre?:</strong> El piruvato entra a la mitocondria y se transforma en una molécula llamada Acetil-CoA. En este paso se desprende carbono en forma de dióxido de carbono (CO2).<br>
+                <strong>Resultado:</strong> Formación de Acetil-CoA, liberación de CO2 y producción de más NADH.</p>
+            </div>
+        </div>
+
+        <div class="etapa">
+            <div class="etapa-img"><img src="ciclo.jpg" alt="Ciclo de Krebs" /></div>
+            <div class="etapa-texto">
+                <h3>3. El Ciclo de Krebs (Ciclo del Ácido Cítrico)</h3>
+                <p><strong>Ubicación:</strong> Matriz mitocondrial.<br>
+                <strong>¿Qué ocurre?:</strong> El Acetil-CoA entra a un ciclo de reacciones químicas. La molécula se desarma por completo, liberando el resto del carbono como CO2.<br>
+                <strong>Resultado:</strong> Se produce una pequeña cantidad de ATP (2 por cada glucosa original), pero se fabrican muchos transportadores de electrones: NADH y FADH2.</p>
+            </div>
+        </div>
+
+        <div class="etapa">
+            <div class="etapa-img"><img src="fosforilacion.png" alt="Fosforilación Oxidativa" /></div>
+            <div class="etapa-texto">
+                <h3>4. La Fosforilación Oxidativa</h3>
+                <p><strong>Ubicación:</strong> Membrana interna de la mitocondria.<br>
+                <strong>¿Qué ocurre?:</strong> Los electrones recolectados por NADH y FADH2 viajan a través de la "Cadena de Transporte de Electrones". El oxígeno es el receptor final de estos electrones y se une con hidrógeno para formar Agua (H2O). La enzima ATP Sintasa gira como una turbina.<br>
+                <strong>Resultado:</strong> ¡La gran ganancia! Se producen entre 26 y 28 moléculas de ATP y se forma agua.</p>
+            </div>
+        </div>
+
+        <button onclick="iniciarJuego()">🎮 Empezar el Juego</button>
+    </div>
+
+    <div id="juego-container" class="section-container">
+        <h2 id="pregunta-titulo">Pregunta</h2>
+        <p id="etapa-titulo"></p>
+        <p id="pregunta-texto"></p>
+        <div id="opciones-container"></div>
+        <p id="progreso"></p>
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        const preguntas = [
+            // Glucólisis
+            { etapa: 1, etapaNombre: 'Glucólisis', q: "¿En qué parte de la célula ocurre la glucólisis?", opciones: ["Núcleo", "Citoplasma", "Membrana celular", "Matriz mitocondrial"], respuesta: 1 },
+            { etapa: 1, etapaNombre: 'Glucólisis', q: "¿En qué se divide la molécula de glucosa durante la glucólisis?", opciones: ["Agua y oxígeno", "Dos moléculas de piruvato", "Acetil-CoA", "Dióxido de carbono"], respuesta: 1 },
+            { etapa: 1, etapaNombre: 'Glucólisis', q: "¿Cuántos ATP netos se producen en la glucólisis?", opciones: ["2 ATP", "4 ATP", "36 ATP", "Ninguno"], respuesta: 0 },
+            { etapa: 1, etapaNombre: 'Glucólisis', q: "¿La glucólisis necesita oxígeno obligatoriamente para funcionar?", opciones: ["Sí", "Solo a veces", "No, es un proceso anaeróbico", "Solo de noche"], respuesta: 2 },
+            
+            // Oxidación del piruvato
+            { etapa: 2, etapaNombre: 'Oxidación del piruvato', q: "¿A qué parte celular viaja el piruvato para ser oxidado?", opciones: ["Al citoplasma", "A la matriz mitocondrial", "Al núcleo", "Al ribosoma"], respuesta: 1 },
+            { etapa: 2, etapaNombre: 'Oxidación del piruvato', q: "¿En qué molécula clave se convierte el piruvato antes de entrar al Ciclo de Krebs?", opciones: ["Ácido láctico", "Acetil-CoA", "Glucosa", "Agua"], respuesta: 1 },
+            { etapa: 2, etapaNombre: 'Oxidación del piruvato', q: "¿Qué gas de desecho se comienza a liberar en esta etapa?", opciones: ["Oxígeno", "Nitrógeno", "Dióxido de carbono (CO2)", "Monóxido de carbono"], respuesta: 2 },
+            { etapa: 2, etapaNombre: 'Oxidación del piruvato', q: "Además del Acetil-CoA y el CO2, ¿qué otra molécula se produce aquí?", opciones: ["FADH2", "NADH", "Glucosa", "ADN"], respuesta: 1 },
+
+            // Ciclo de Krebs
+            { etapa: 3, etapaNombre: 'Ciclo de Krebs', q: "¿Con qué otro nombre se le conoce al Ciclo de Krebs?", opciones: ["Ciclo de Calvin", "Ciclo del Ácido Cítrico", "Ciclo de la Glucosa", "Ciclo Celular"], respuesta: 1 },
+            { etapa: 3, etapaNombre: 'Ciclo de Krebs', q: "¿Dónde se lleva a cabo el Ciclo de Krebs?", opciones: ["Matriz mitocondrial", "Membrana externa", "Citoplasma", "Aparato de Golgi"], respuesta: 0 },
+            { etapa: 3, etapaNombre: 'Ciclo de Krebs', q: "¿Cuál de estos transportadores de electrones se produce en el Ciclo de Krebs?", opciones: ["NADP+", "FADH2", "ARN", "Ribosa"], respuesta: 1 },
+            { etapa: 3, etapaNombre: 'Ciclo de Krebs', q: "¿Qué sucede con los átomos de carbono de la glucosa original en este ciclo?", opciones: ["Se convierten en ATP", "Se eliminan totalmente como CO2", "Se transforman en oxígeno", "Regresan al citoplasma"], respuesta: 1 },
+
+            // Fosforilación Oxidativa
+            { etapa: 4, etapaNombre: 'Fosforilación Oxidativa', q: "¿Dónde se encuentra ubicada la Cadena de Transporte de Electrones?", opciones: ["Citoplasma", "Membrana interna mitocondrial", "Núcleo", "Matriz mitocondrial"], respuesta: 1 },
+            { etapa: 4, etapaNombre: 'Fosforilación Oxidativa', q: "¿Cuál es el aceptor final de electrones en esta etapa?", opciones: ["El carbono", "El oxígeno", "El hidrógeno", "El nitrógeno"], respuesta: 1 },
+            { etapa: 4, etapaNombre: 'Fosforilación Oxidativa', q: "Al unirse el oxígeno con los electrones y los protones, ¿qué sustancia vital se forma?", opciones: ["Glucosa", "Agua (H2O)", "Dióxido de carbono", "Alcohol"], respuesta: 1 },
+            { etapa: 4, etapaNombre: 'Fosforilación Oxidativa', q: "¿Aproximadamente cuántos ATP se producen en esta última etapa?", opciones: ["2 ATP", "4 ATP", "Entre 26 y 28 ATP", "100 ATP"], respuesta: 2 }
+        ];
+
+        let preguntaActual = 0;
+        let puntaje = 0;
+
+        function iniciarJuego() {
+            document.getElementById('estudio-container').style.display = 'none';
+            document.getElementById('juego-container').style.display = 'block';
+            mostrarPregunta();
+        }
+
+        function mostrarPregunta() {
+            if (preguntaActual < preguntas.length) {
+                const p = preguntas[preguntaActual];
+                document.getElementById('pregunta-titulo').innerText = `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+                document.getElementById('etapa-titulo').innerText = `Etapa ${p.etapa}: ${p.etapaNombre}`;
+                document.getElementById('pregunta-texto').innerText = p.q;
+                
+                const contenedorOpciones = document.getElementById('opciones-container');
+                contenedorOpciones.innerHTML = '';
+                
+                p.opciones.forEach((opcion, index) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'opcion';
+                    btn.innerText = opcion;
+                    btn.onclick = () => verificarRespuesta(index);
+                    contenedorOpciones.appendChild(btn);
+                });
+                document.getElementById('progreso').innerText = `Puntos: ${puntaje}`;
+                document.getElementById('resultado').innerText = '';
+            } else {
+                finalizarJuego();
+            }
+        }
+
+        function verificarRespuesta(indiceSeleccionado) {
+            const correcta = preguntas[preguntaActual].respuesta;
+            const resElement = document.getElementById('resultado');
+            
+            if (indiceSeleccionado === correcta) {
+                puntaje++;
+                resElement.style.color = 'green';
+                resElement.innerText = "¡Correcto! ✅";
+            } else {
+                resElement.style.color = 'red';
+                resElement.innerText = `Incorrecto ❌. La respuesta correcta era: ${preguntas[preguntaActual].opciones[correcta]}`;
+            }
+
+            preguntaActual++;
+            setTimeout(mostrarPregunta, 2000); // Pasa a la siguiente pregunta después de 2 segundos
+        }
+
+        function finalizarJuego() {
+            document.getElementById('pregunta-titulo').innerText = "¡Juego Terminado!";
+            document.getElementById('pregunta-texto').innerText = `Obtuviste ${puntaje} puntos de ${preguntas.length} posibles.`;
+            document.getElementById('opciones-container').innerHTML = '';
+            document.getElementById('progreso').innerText = '';
+            
+            const btnReiniciar = document.createElement('button');
+            btnReiniciar.innerText = "Jugar de nuevo";
+            btnReiniciar.onclick = () => {
+                preguntaActual = 0;
+                puntaje = 0;
+                mostrarPregunta();
+            };
+            document.getElementById('opciones-container').appendChild(btnReiniciar);
+
+            const btnSalir = document.createElement('button');
+            btnSalir.innerText = "Salir al inicio";
+            btnSalir.style.marginTop = '10px';
+            btnSalir.onclick = () => {
+                // volver a la pantalla de estudio
+                document.getElementById('juego-container').style.display = 'none';
+                document.getElementById('estudio-container').style.display = 'block';
+                preguntaActual = 0;
+                puntaje = 0;
+            };
+            document.getElementById('opciones-container').appendChild(btnSalir);
+        }
+    </script>
+</body>
+</html>
